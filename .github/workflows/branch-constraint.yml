@@ -1,15 +1,36 @@
 name: Branch Pull Request Constraint
+
 on:
-  push:
-    branches: 
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    branches:
       - main
-      
+
+permissions:
+  pull-requests: write
+
 jobs:
   check-source-branch:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify head branch is dev
+      - name: Allow PR from dev into main
+        if: github.head_ref == 'dev' && github.base_ref == 'main'
+        run: echo "OK: Pull request dari dev ke main diizinkan." 
+
+      - name: Reject invalid source branch
         if: github.head_ref != 'dev' || github.base_ref != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           echo "Only pull requests from dev into main are allowed."
+
+          gh pr comment "$PR_NUMBER" \
+            --repo "$REPOSITORY" \
+            --body "Only pull requests from \`dev\` into \`main\` are allowed."
+
+          gh pr close "$PR_NUMBER" \
+            --repo "$REPOSITORY"
+
           exit 1
