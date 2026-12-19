@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Verify head branch is dev
-        if: github.head_ref != 'dev or github.base_ref != 'main'
+        if: github.head_ref != 'dev' or github.base_ref != 'main'
         run: |
           echo "Only pull requests from dev into main are allowed."
           exit 1
