@@ -15,7 +15,8 @@ jobs:
     steps:
       - name: Allow PR from dev into main
         if: github.head_ref == 'dev' && github.base_ref == 'main'
-        run: echo "OK: Pull request dari dev ke main diizinkan." 
+        run: |
+          echo "OK: Pull request dari dev ke main diizinkan." 
 
       - name: Reject invalid source branch
         if: github.head_ref != 'dev' || github.base_ref != 'main'
