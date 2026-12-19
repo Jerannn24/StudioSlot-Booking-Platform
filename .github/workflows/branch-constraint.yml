@@ -1,0 +1,15 @@
+name: Branch Pull Request Constraint
+on:
+  push:
+    branches: 
+      - main
+      
+jobs:
+  check-source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify head branch is dev
+        if: github.head_ref != 'dev'
+        run: |
+          echo "Only pull requests from dev into main are allowed."
+          exit 1
