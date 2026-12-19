@@ -1,24 +1,22 @@
 name: Branch Pull Request Constraint
+
 on:
-  workflow_dispatch:
   pull_request_target:
-    types: [opened, reopened, synchronize, edited]
+    types: [opened, reopened, synchronize]
     branches:
       - main
 
 permissions:
   pull-requests: write
-  issues: write
 
 jobs:
   check-source-branch:
-    name: check-source-branch
     runs-on: ubuntu-latest
-
     steps:
       - name: Allow PR from dev into main
         if: github.head_ref == 'dev' && github.base_ref == 'main'
-        run: echo "OK: Pull request from dev to main is allowed."
+        run: |
+          echo "OK: Pull request dari dev ke main diizinkan." 
 
       - name: Reject invalid source branch
         if: github.head_ref != 'dev' || github.base_ref != 'main'
