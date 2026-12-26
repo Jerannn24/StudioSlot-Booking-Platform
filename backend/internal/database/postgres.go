@@ -1,39 +1,32 @@
 package database
 
 import (
+	"database/sql"
 	"fmt"
-	"log"
+	"os"
 
-	"github.com/jerannn24/backend/internal/config"
-	"gorm.io/driver/postgres"
-	"gorm.io/gorm"
+	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-func Connect() *gorm.DB {
+func Connect() (*sql.DB, error) {
 	dsn := fmt.Sprintf(
 		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
-		config.Get("DB_HOST"),
-		config.Get("DB_PORT"),
-		config.Get("DB_USER"),
-		config.Get("DB_PASSWORD"),
-		config.Get("DB_NAME"),
+		os.Getenv("DB_HOST"),
+		os.Getenv("DB_PORT"),
+		os.Getenv("DB_USER"),
+		os.Getenv("DB_PASSWORD"),
+		os.Getenv("DB_NAME"),
 	)
 
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	db, err := sql.Open("pgx", dsn)
 	if err != nil {
-		log.Fatalf("Failed to connect to PostgreSQL: %v", err)
+		return nil, err
 	}
 
-	sqlDB, err := db.DB()
-	if err != nil {
-		log.Fatalf("Failed to get underlying database connection: %v", err)
+	if err := db.Ping(); err != nil {
+		db.Close()
+		return nil, err
 	}
 
-	if err := sqlDB.Ping(); err != nil {
-		log.Fatalf("PostgreSQL is unavailable: %v", err)
-	}
-
-	log.Println("Connected to PostgreSQL")
-
-	return db
+	return db, nil
 }

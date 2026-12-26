@@ -14,7 +14,8 @@ services:
 
     environment:
       NODE_ENV: development
-      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8080}
+      AUTH_SECRET: ${AUTH_SECRET}
+      GO_API_URL: ${GO_API_URL}
 
     depends_on:
       - backend
@@ -39,6 +40,7 @@ services:
       DB_USER: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DB_NAME: ${POSTGRES_DB}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
 
     depends_on:
       postgres:
