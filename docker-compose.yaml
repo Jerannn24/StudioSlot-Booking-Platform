@@ -16,6 +16,8 @@ services:
       NODE_ENV: development
       AUTH_SECRET: ${AUTH_SECRET}
       GO_API_URL: ${GO_API_URL}
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
 
     depends_on:
       - backend
