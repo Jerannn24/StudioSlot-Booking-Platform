@@ -30,7 +30,7 @@ func (r *Repository) FindUserByEmail(
 	err := r.db.QueryRowContext(ctx, `
         SELECT id, email, password_hash
         FROM users
-        WHERE email = $1
+        WHERE email = LOWER($1)
     `, email).Scan(
 		&user.ID,
 		&user.Email,
@@ -92,7 +92,7 @@ func (r *Repository) CreateUser(ctx context.Context, email string, passwordHash 
 
 	err := r.db.QueryRowContext(ctx, `
 		INSERT INTO users (email, password_hash) 
-		VALUES ($1, $2)
+		VALUES (LOWER($1), $2)
 		RETURNING id, email, password_hash`, email, passwordHash).Scan(
 		&user.ID,
 		&user.Email,

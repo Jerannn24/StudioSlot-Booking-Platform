@@ -6,6 +6,7 @@ import (
 	"github.com/gofiber/fiber/v3"
 	"github.com/jerannn24/backend/internal/database"
 	"github.com/jerannn24/backend/internal/modules/auth"
+	"github.com/jerannn24/backend/internal/modules/studio"
 )
 
 func main() {
@@ -20,12 +21,18 @@ func main() {
 	authRepo := auth.NewRepository(db)
 	authService := auth.NewService(authRepo)
 	authHandler := auth.NewHandler(authService)
-
 	auth.RegisterRoutes(app, authHandler)
 
 	// protected := app.Group("/api", auth.Authentication(authRepo))
 
-	 if err := app.Listen(":8080"); err != nil {
-        log.Fatal("Failed to start server:", err)
-    }
+	appApi := app.Group("/api")
+
+	studioRepo := studio.NewRepository(db)
+	studioService := studio.NewService(studioRepo)
+	studioHandler := studio.NewHandler(studioService)
+	studio.StudioRoutes(appApi, studioHandler)
+
+	if err := app.Listen(":8080"); err != nil {
+		log.Fatal("Failed to start server:", err)
+	}
 }
