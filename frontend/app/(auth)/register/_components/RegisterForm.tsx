@@ -56,7 +56,7 @@ function RegisterForm() {
   }
 
  return (
-    <div className="w-full max-w-md shadow-lg rounded-lg p-8 bg-white dark:bg-gray-800">
+    <div className="w-full">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <FieldGroup>
           <FieldSet>

@@ -1,13 +1,11 @@
-import RegisterForm from "./_components/RegisterForm"
+import RegisterForm from "./_components/RegisterForm";
 
 function RegisterPage() {
   return (
-    <div>
-        <main className="flex min-h-screen flex-col items-center justify-center align-middle p-24">
-            <RegisterForm />
-        </main>
-    </div>
-  )
+    <main className="flex w-full flex-col items-center justify-center p-6">
+      <RegisterForm />
+    </main>
+  );
 }
 
-export default RegisterPage
+export default RegisterPage;

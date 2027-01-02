@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { signOut } from "next-auth/react";
+import { Button } from "@/components/ui/button";
 
 function LogoutButton() {
   const [loading, setLoading] = useState(false);
@@ -21,9 +22,9 @@ function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout} disabled={loading}>
+    <Button onClick={handleLogout} disabled={loading} variant="default" className="hover:cursor-pointer">
       {loading ? "Logging out..." : "Logout"}
-    </button>
+    </Button>
   );
 }
 

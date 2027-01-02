@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import ProtectedContent from "./_components/ProtectedContent";
+import Navbar from "@/components/ui/navbar";
 
 export default function ProtectedLayout({
   children,
@@ -8,7 +9,10 @@ export default function ProtectedLayout({
 }) {
   return (
     <Suspense fallback={<p>Loading...</p>}>
-      <ProtectedContent>{children}</ProtectedContent>
+      <ProtectedContent>
+        <Navbar />
+        {children}
+      </ProtectedContent>
     </Suspense>
   );
 }
